@@ -14,7 +14,6 @@ variable "active_slot" {
   type        = string
   default     = "green"
 
-
   validation {
     condition     = contains(["blue", "green"], var.active_slot)
     error_message = "active_slot must be \"blue\" or \"green\"."
