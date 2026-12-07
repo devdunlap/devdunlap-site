@@ -166,7 +166,7 @@ jobs:
       - name: Smoke test the blue slot
         run: |
           for i in 1 2 3 4 5 6; do
-            if curl -fsS "https://devdunlap-site-blue.pages.dev/" | grep -q "Ops Console"; then
+            if curl -fsS "https://devdunlap-site-blue.pages.dev/" | grep -q "Enterprise reliability for your systems"; then
               echo "Smoke test passed: blue slot is serving the blue version."
               exit 0
             fi
@@ -199,7 +199,7 @@ jobs:
       - name: Smoke test the green slot
         run: |
           for i in 1 2 3 4 5 6; do
-            if curl -fsS "https://devdunlap-site-green.pages.dev/" | grep -q "keep production systems up"; then
+            if curl -fsS "https://devdunlap-site-green.pages.dev/" | grep -q "Enterprise reliability for your systems"; then
               echo "Smoke test passed: green slot is serving the green version."
               exit 0
             fi
@@ -228,8 +228,8 @@ jobs:
           SLOT: ${{ needs.changes.outputs.promote_slot }}
         run: |
           case "$SLOT" in
-            blue)  SMOKE_TEXT="Ops Console" ;;
-            green) SMOKE_TEXT="keep production systems up" ;;
+            blue)  SMOKE_TEXT="Enterprise reliability for your systems" ;;
+            green) SMOKE_TEXT="Enterprise reliability for your systems" ;;
           esac
           echo "smoke=$SMOKE_TEXT" >> "$GITHUB_OUTPUT"
           echo "Promoting $SLOT to production (smoke text: $SMOKE_TEXT)"
